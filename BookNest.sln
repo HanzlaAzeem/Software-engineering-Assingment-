@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookNest", "BookNest\BookNest.csproj", "{72201233-1563-4742-BF81-A0B9E06D4234}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookNest.Tests", "BookNest.Tests\BookNest.Tests.csproj", "{84F7F117-CC77-47B9-B181-59E29DAE68FE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{72201233-1563-4742-BF81-A0B9E06D4234}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72201233-1563-4742-BF81-A0B9E06D4234}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72201233-1563-4742-BF81-A0B9E06D4234}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72201233-1563-4742-BF81-A0B9E06D4234}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84F7F117-CC77-47B9-B181-59E29DAE68FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84F7F117-CC77-47B9-B181-59E29DAE68FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84F7F117-CC77-47B9-B181-59E29DAE68FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84F7F117-CC77-47B9-B181-59E29DAE68FE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
