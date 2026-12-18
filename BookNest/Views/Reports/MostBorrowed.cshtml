@@ -1,0 +1,37 @@
+@model IEnumerable<MostBorrowedRow>
+@{
+    ViewData["Title"] = "Most borrowed";
+}
+
+<h1 class="h3 mb-3">Most-borrowed books</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No loans have been recorded yet.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th style="width: 3rem;">#</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th class="text-end">Times borrowed</th>
+            </tr>
+        </thead>
+        <tbody>
+        @{ int rank = 1; }
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@rank</td>
+                <td>@row.Title</td>
+                <td>@row.Author</td>
+                <td class="text-end"><span class="badge bg-primary">@row.TimesBorrowed</span></td>
+            </tr>
+            rank++;
+        }
+        </tbody>
+    </table>
+}
