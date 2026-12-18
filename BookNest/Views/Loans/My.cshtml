@@ -1,0 +1,60 @@
+@model IEnumerable<Loan>
+@{
+    ViewData["Title"] = "My Loans";
+}
+
+<h1 class="h3 mb-3">My Loans</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You have no loans yet. <a asp-controller="Books" asp-action="Index">Browse the catalogue</a>.
+    </div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Borrowed</th>
+                <th>Due</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@loan.Book?.Title</td>
+                <td>@loan.BorrowDate.ToString("dd MMM yyyy")</td>
+                <td>@loan.DueDate.ToString("dd MMM yyyy")</td>
+                <td>
+                    @switch (loan.Status)
+                    {
+                        case "Overdue":
+                            <span class="badge bg-danger">Overdue</span>
+                            break;
+                        case "Returned":
+                            <span class="badge bg-secondary">Returned</span>
+                            break;
+                        default:
+                            <span class="badge bg-success">On loan</span>
+                            break;
+                    }
+                </td>
+                <td class="text-end">
+                    @if (!loan.IsReturned)
+                    {
+                        <form asp-controller="Loans" asp-action="Return" method="post" class="d-inline">
+                            <input type="hidden" name="loanId" value="@loan.LoanId" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Return</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

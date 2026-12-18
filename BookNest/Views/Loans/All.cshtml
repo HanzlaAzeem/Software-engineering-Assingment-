@@ -1,0 +1,69 @@
+@model IEnumerable<Loan>
+@{
+    ViewData["Title"] = "All Loans";
+    bool overdueOnly = ViewBag.OverdueOnly ?? false;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@(overdueOnly ? "Overdue Loans" : "All Loans")</h1>
+    <div class="btn-group">
+        <a class="btn btn-outline-primary @(overdueOnly ? "" : "active")"
+           asp-action="All" asp-route-overdueOnly="false">All</a>
+        <a class="btn btn-outline-danger @(overdueOnly ? "active" : "")"
+           asp-action="All" asp-route-overdueOnly="true">Overdue only</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No loans to show.</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Member</th>
+                <th>Book</th>
+                <th>Borrowed</th>
+                <th>Due</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@loan.Member?.FullName</td>
+                <td>@loan.Book?.Title</td>
+                <td>@loan.BorrowDate.ToString("dd MMM yyyy")</td>
+                <td>@loan.DueDate.ToString("dd MMM yyyy")</td>
+                <td>
+                    @if (loan.IsOverdue)
+                    {
+                        <span class="badge bg-danger">Overdue</span>
+                    }
+                    else if (loan.IsReturned)
+                    {
+                        <span class="badge bg-secondary">Returned</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">On loan</span>
+                    }
+                </td>
+                <td class="text-end">
+                    @if (!loan.IsReturned)
+                    {
+                        <form asp-controller="Loans" asp-action="Return" method="post" class="d-inline">
+                            <input type="hidden" name="loanId" value="@loan.LoanId" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Mark returned</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
