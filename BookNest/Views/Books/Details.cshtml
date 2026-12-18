@@ -1,0 +1,56 @@
+@model Book
+@{
+    ViewData["Title"] = Model.Title;
+    bool isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+    bool isLibrarian = User.IsInRole(Roles.Librarian);
+}
+
+<a asp-action="Index" class="btn btn-link px-0 mb-2">&larr; Back to catalogue</a>
+
+<div class="card">
+    <div class="card-body">
+        <h1 class="h3">@Model.Title</h1>
+        <dl class="row mt-3">
+            <dt class="col-sm-3">Author</dt>
+            <dd class="col-sm-9">@Model.Author</dd>
+
+            <dt class="col-sm-3">ISBN</dt>
+            <dd class="col-sm-9">@Model.ISBN</dd>
+
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">@Model.Category?.Name</dd>
+
+            <dt class="col-sm-3">Availability</dt>
+            <dd class="col-sm-9">
+                @if (Model.IsAvailable)
+                {
+                    <span class="badge badge-available">@Model.AvailableCopies of @Model.TotalCopies available</span>
+                }
+                else
+                {
+                    <span class="badge badge-unavailable">No copies available</span>
+                }
+            </dd>
+        </dl>
+
+        @* Members can borrow; librarians manage stock instead of borrowing. *@
+        @if (isAuthenticated && !isLibrarian)
+        {
+            if (Model.IsAvailable)
+            {
+                <form asp-controller="Loans" asp-action="Borrow" method="post">
+                    <input type="hidden" name="bookId" value="@Model.BookId" />
+                    <button type="submit" class="btn btn-primary">Borrow this book</button>
+                </form>
+            }
+            else
+            {
+                <button class="btn btn-primary" disabled>No copies available</button>
+            }
+        }
+        else if (!isAuthenticated)
+        {
+            <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Log in to borrow</a>
+        }
+    </div>
+</div>
