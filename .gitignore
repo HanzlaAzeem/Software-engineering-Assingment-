@@ -1,0 +1,22 @@
+# .NET / Visual Studio build output
+bin/
+obj/
+out/
+*.user
+*.suo
+.vs/
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# EF Core local SQLite database (recreated on run)
+*.db
+*.db-shm
+*.db-wal
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
